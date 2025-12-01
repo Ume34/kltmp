@@ -1,9 +1,9 @@
 import requests
 
-api_key = "YOUR_API_KEY"  # ←ここを書き換え
+api_key = "8JNCFQT7J6X3HXVX8UDL8D9VR"  # ←ここを書き換え
 location = "Kuala Lumpur"
 start_date = "2025-08-23"
-end_date = "2025-09-17"
+end_date = "2025-10-05"
 
 base_url = "https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline"
 
@@ -19,7 +19,7 @@ url = f"{base_url}/{location}/{start_date}/{end_date}"
 response = requests.get(url, params=params)
 response.raise_for_status()  # エラーなら例外
 
-out_file = "kualalumpur_20250823_20250917_hourly.csv"
+out_file = "kualalumpur_20250823_20251005_hourly.csv"
 with open(out_file, "wb") as f:
     f.write(response.content)
 
